@@ -1,0 +1,31 @@
+$font-heading: 'Cinzel', serif;
+$font-body: 'Poppins', sans-serif;
+
+:root,
+[data-theme="vanilla"]{
+    --bg-body: linear-gradient(135deg, #fdf8f2 0%, #f7e6d4 100%);
+    --nav-bg: linear-gradient(135deg, rgba(253, 248, 242, 0.78) 0%, rgba(247, 230, 212, 0.65) 100%);    
+    --bg-surface: #fff;
+    --accent-primary: #cf853a;
+    --accent-gold: #c88a4b;
+    --text-main: #2c1e16;
+    --border-color: rgba(200, 138, 75, 0.25);
+}
+[data-theme="pink"]{
+    --bg-body: linear-gradient(135deg, #ffeaf2 0%, #f699be 100%);
+    --nav-bg: linear-gradient(135deg, rgba(255, 234, 242, 0.75) 0%, rgba(246, 153, 190, 0.5) 100%);    
+    --bg-surface: #fff5f9;
+    --accent-primary: #ff4d8d;
+    --accent-gold: #d9829b;
+    --text-main: #3b1224;
+    --border-color: rgba(255, 77, 141, 0.25);
+}
+[data-theme="velvet"]{
+    --bg-body: linear-gradient(135deg, #170e24 0%, #2d1847 100%);
+    --nav-bg: linear-gradient(135deg, rgba(23, 14, 36, 0.85) 0%, rgba(45, 24, 71, 0.75) 100%);    
+    --bg-surface: #241738;
+    --accent-primary: #d946ef;
+    --accent-gold: #f5d0fe;
+    --text-main: #faf5ff;
+    --border-color: rgba(217, 70, 239, 0.3);
+}

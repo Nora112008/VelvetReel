@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VelvetReel</title>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    
+  <nav class="navbar navbar-expand-md fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+        <i class="fa-solid fa-film"></i>
+        <span>VelvetReel</span>
+      </a>
+
+      <div class="nav-controls order-md-3">
+        <div class="theme-dots">
+          <button type="button" class="theme-dot vanilla" data-theme-btn="vanilla" title="Vanilla Light"></button>
+          <button type="button" class="theme-dot pink" data-theme-btn="pink" title="Blush Pink"></button>
+          <button type="button" class="theme-dot velvet" data-theme-btn="velvet" title="Plum Velvet Dark"></button>
+        </div>
+
+        <button type="button" class="reel-trigger" id="openReelBtn" title="My Film Reel">
+          <i class="fa-solid fa-clapperboard"></i>
+          <span class="reel-badge" id="reelCount">0</span>
+        </button>
+
+        <button type="button" class="btn-vip" id="navAuthBtn">
+          <i class="fa-solid fa-crown"></i>
+          <span>VIP Login</span>
+        </button>
+
+        <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-md-2" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto nav-menu">
+          <li class="nav-item"><a class="nav-link active" href="#Hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Slingshot">Slingshot Game</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Trending">Trending</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Popular">Popular</a></li>
+          <li class="nav-item"><a class="nav-link" href="#Top-rated">Top Rated</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <header id="Hero" class="hero">
+        <div class="hero-backdrop" id="HeroBackDrop"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-wrapper">
+            <div class="hero-info">
+                <span class="vip-badge">
+                    <i class="fa-solid fa-sparkles"></i>VIP PREMIERE
+                </span>
+                <h1 class="hero-title" id="HeroTitle">Tangled</h1>
+                <p class="hero-desc" id="HeroDesc">
+                    The magically long-haired Rapunzel has spent her entire life in a tower, but now that a runway thief has stumbled upon her, she is about to discover the world for the first time.
+                </p>
+                <div class="hero-meta" id="HeroMeta">
+                    <span class="meta-item"><i class="fa-solid fa-calendar"></i> 2010</span>
+                    <span class="meta-item"><i class="fa-solid fa-star"></i> 8.7</span>
+                    <span class="meta-tag">Fantasy</span>
+                </div>
+                <div class="hero-actions">
+                    <button type="button" class="btn-vip" id="HeroTrailerBtn">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch Trailer</span>
+                    </button>
+                    <button type="button" class="btn-ticket-tear" id="TearTicketBtn">
+                        <i class="fa-solid fa-scissors"></i>
+                        <span>Tear VIP Ticket</span>
+                    </button>
+                </div>
+                <div class="hero-reel-marquee">
+                    <div class="hero-thumbs" id="HeroThumbs">
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-ticket-card" id="HeroTicketCard">
+                    <div class="ticket-main">
+                        <img src="./images/tangled_poster.webp" alt="Tangled Poster" id="HeroPoster">
+                        <span class="ticket-scissors" id="TicketScissors">
+                            <i class="fa-solid fa-scissors"></i>
+                        </span>
+                    </div>
+                    <div class="ticket-stub">
+                        <span class="stub-label">ADMIT ONE</span>
+                        <i class="fa-solid fa-barcode stub-barcode"></i>
+                        <strong class="stub-code">VIP-01</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="velvet-modal" id="trailerModal">
+    <div class="modal-backdrop-layer" id="CloseTrailerOverlay"></div>
+    <div class="modal-box trailer-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-movie-title" id="trailerModalTitle">Movie Trailer</h3>
+        <button type="button" class="modal-close-btn" id="CloseTrailerBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="ratio ratio-16x9 trailer-frame-wrap" id="cinemaScreen">
+        <div id="ytPlayerContainer"></div>
+        <div class="cinema-curtain curtain-left"></div>
+        <div class="cinema-curtain curtain-right"></div>
+        <div class="screen-off-flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="slingshot-section" id="Slingshot">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> INTERACTIVE ARCADE
+        </span>
+        <h2 class="section-title">Cinema Slingshot</h2>
+        <p class="section-desc">
+          Pull back the glowing film orb, aim at the golden reel, and release to unlock your surprise cartoon!
+        </p>
+      </div>
+      <div class="slingshot-arena" id="SlingshotArena">
+        <div class="cylinder-stage" id="cylinderStage">
+          <div class="cylinder-spinner" id="cylinderSpinner"></div>
+        </div>
+        <div class="slingshot-launcher" id="SlingshotLauncher">
+          <svg class="slingshot-svg" viewBox="0 0 240 200">
+            <line class="aim-guide" id="AimGuide" x1="120" y1="60" x2="120" y2="-180" />
+            <path class="slingshot-fork" d="M120 190 L120 115 M120 115 L60 40 M120 115 L180 40" />
+            <line class="rubber-band" id="BandLeft" x1="60" y1="40" x2="120" y2="60" />
+            <line class="rubber-band" id="BandRight" x1="180" y1="40" x2="120" y2="60" />
+          </svg>
+          <button type="button" class="slingshot-orb" id="SlingshotOrb">
+            <i class="fa-solid fa-clapperboard"></i>
+          </button>
+        </div>
+        <button type="button" class="btn-vip quick-launch-btn" id="QuickLaunchBtn">
+          <i class="fa-sloid fa-bolt"></i>
+          <span>Instant Launch</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="./js/bootstrap.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="./js/functions.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+@use "../abstracts" as *;
+
+.hero {
+  @include position($p: relative);
+  min-height: 100vh;
+  padding: 130px 0 70px;
+  @include flex(center, center);
+  overflow: hidden;
+
+  @include respond(350) {
+    padding: 100px 0 50px;
+  }
+
+  @include respond(850) {
+    padding: 130px 0 70px;
+  }
+
+  .hero-backdrop {
+    @include position($p: absolute, $t: 0, $l: 0, $z: -2);
+    @include distance(100%, 100%);
+    background-image: url("../images/tangled_poster.webp");
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px) saturate(1.25);
+    transform: scale(1.03);
+    opacity: 0.75;
+    transition: background-image 0.5s ease;
+  }
+
+  .hero-overlay {
+    @include position($p: absolute, $t: 0, $l: 0, $z: -1);
+    @include distance(100%, 100%);
+    background: var(--bg-body);
+    opacity: 0.5;
+  }
+
+  .hero-wrapper {
+    @include flex(space-between, center, row, 40px);
+
+    @include respond(350) {
+      flex-direction: column;
+      text-align: center;
+      gap: 35px;
+    }
+
+    @include respond(850) {
+      flex-direction: row;
+      text-align: left;
+      gap: 40px;
+    }
+  }
+
+  .hero-info {
+    flex: 1;
+    max-width: 600px;
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border-color);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-title {
+      font-family: $font-heading;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 16px;
+
+      @include respond(350) {
+        font-size: 32px;
+      }
+
+      @include respond(650) {
+        font-size: 44px;
+      }
+
+      @include respond(1050) {
+        font-size: 56px;
+      }
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+
+      @include respond(350) {
+        font-size: 14px;
+      }
+
+      @include respond(850) {
+        font-size: 16px;
+        width: 75%;
+      }
+      @include respond(1050) {
+        font-size: 16px;
+        width: 100%;
+      }
+    }
+
+    .hero-meta {
+      @include flex(flex-start, center, row, 14px);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+
+      @include respond(350) {
+        justify-content: center;
+      }
+
+      @include respond(850) {
+        justify-content: flex-start;
+      }
+
+      .meta-item {
+        @include flex(center, center, row, 6px);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-main);
+
+        i {
+          color: var(--accent-gold);
+        }
+      }
+
+      .meta-tag {
+        padding: 4px 14px;
+        border-radius: 50px;
+        background-color: var(--nav-bg);
+        border: 1px solid var(--border-color);
+        color: var(--accent-primary);
+        font-size: 13px;
+        font-weight: 600;
+      }
+    }
+
+    .hero-actions {
+      @include flex(flex-start, center, row, 16px);
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+
+      @include respond(350) {
+        justify-content: center;
+      }
+
+      @include respond(850) {
+        justify-content: flex-start;
+      }
+
+      .btn-vip {
+        @include respond(350) {
+          @include distance(auto, auto);
+          padding: 8px;
+          border-radius: 50px;
+
+          span {
+            display: inline;
+          }
+        }
+      }
+
+      .btn-ticket-tear {
+        @include position($p: relative);
+        @include flex(center, center, row, 8px);
+        padding: 11px 24px;
+        border-radius: 50px;
+        background-color: var(--nav-bg);
+        color: var(--text-main);
+        border: 1px dashed var(--accent-primary);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        @include respond(350){
+          padding: 8px;
+        }
+
+        &:hover {
+          background-color: var(--accent-primary);
+          color: #ffffff;
+          border-style: solid;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(224, 109, 147, 0.35);
+
+          i {
+            transform: rotate(-20deg);
+          }
+        }
+
+        i {
+          color: var(--accent-primary);
+          transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        &:hover i {
+          color: #ffffff;
+        }
+      }
+    }
+
+    .hero-reel-marquee {
+      width: 100%;
+      overflow: hidden;
+      padding: 10px 0;
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+      &:hover .hero-thumbs {
+        animation-play-state: paused;
+      }
+      @include respond(850){
+        width: 80%;
+      }
+      @include respond(1050){
+        width: 100%;
+      }
+    }
+
+    .hero-thumbs {
+      @include position($p: relative);
+      @include flex(flex-start, center, row, 14px);
+      width: max-content;
+      padding: 24px 12px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-color);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      animation: reelMarquee 32s linear infinite;
+
+      &::before,
+      &::after {
+        @include createEle(100%, 9px);
+        @include position($p: absolute, $l: 0);
+        background: repeating-linear-gradient(
+          90deg,
+          var(--accent-gold) 0px,
+          var(--accent-gold) 10px,
+          transparent 10px,
+          transparent 22px
+        );
+      }
+
+      &::before {
+        top: 6px;
+      }
+
+      &::after {
+        bottom: 6px;
+      }
+
+      .thumb-item {
+        @include distance(64px, 86px);
+        flex-shrink: 0;
+        padding: 0;
+        border-radius: 8px;
+        border: 2px solid #343a40;
+        background-color: #16181b;
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0.75;
+        transition: all 0.3s ease;
+
+        @include respond(350) {
+          @include distance(54px, 74px);
+        }
+
+        @include respond(650) {
+          @include distance(64px, 86px);
+        }
+
+        img {
+          @include distance(100%, 100%);
+          object-fit: cover;
+          border-radius: 6px;
+        }
+
+        &:hover,
+        &.active {
+          opacity: 1;
+          border-color: var(--accent-primary);
+          transform: scale(1.06);
+          box-shadow: 0 0 15px rgba(224, 109, 147, 0.5);
+        }
+      }
+    }
+  }
+
+  .hero-visual {
+    @include position($p: relative);
+    @include flex(center, center);
+    @include respond(850){
+      @include position($p: relative, $r: 16%);
+    }
+    @include respond(1050){
+      @include position($p: relative);
+    }
+
+    &::before {
+      @include createEle(280px, 360px);
+      @include position($p: absolute, $z: -1);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+      filter: blur(55px);
+      opacity: 0.45;
+    }
+
+    .hero-ticket-card {
+      @include position($p: relative);
+      width: 315px;
+      border-radius: 24px;
+      background: var(--nav-bg);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.22);
+      animation: floatTicket 2s ease-in-out infinite;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+      @include respond(350) {
+        width: 260px;
+      }
+
+      @include respond(650) {
+        width: 315px;
+      }
+
+      &:hover {
+        animation-play-state: paused;
+        transform: translateY(-10px) rotate(-2deg) scale(1.02);
+        box-shadow: 0 30px 65px rgba(224, 109, 147, 0.35);
+      }
+
+      .ticket-main {
+        padding: 14px 14px 18px;
+        border-bottom: 2px dashed var(--border-color);
+        @include position($p: relative);
+
+        &::before,
+        &::after {
+          @include createEle(26px, 26px);
+          @include position($p: absolute, $b: -14px, $z: 2);
+          border-radius: 50%;
+          background: var(--bg-body);
+          border: 1px solid var(--border-color);
+        }
+
+        &::before {
+          left: -14px;
+        }
+
+        &::after {
+          right: -14px;
+        }
+
+        img {
+          @include distance(100%, 390px);
+          object-fit: cover;
+          border-radius: 16px;
+          display: block;
+
+          @include respond(350) {
+            height: 330px;
+          }
+
+          @include respond(650) {
+            height: 390px;
+          }
+        }
+
+        .ticket-scissors {
+          @include position($p: absolute, $b: -13px, $l: -10px, $z: 5);
+          color: var(--accent-primary);
+          font-size: 20px;
+          filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      .ticket-stub {
+        @include flex(space-between, center, row, 10px);
+        padding: 16px 22px;
+        background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-gold) 100%);
+        color: #ffffff;
+        border-radius: 0 0 23px 23px;
+        transition: transform 0.6s ease, opacity 0.6s ease;
+
+        .stub-label {
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 2px;
+          opacity: 0.9;
+        }
+
+        .stub-barcode {
+          font-size: 22px;
+          opacity: 0.85;
+          letter-spacing: 2px;
+        }
+
+        .stub-code {
+          font-family: $font-heading;
+          font-size: 15px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          padding: 3px 10px;
+          border-radius: 8px;
+          background-color: rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      &.ticket-torn {
+        .ticket-scissors {
+          animation: cutAcrossTicket 1s ease-in-out forwards;
+        }
+
+        .ticket-stub {
+          transform: translateY(35px) rotate(12deg);
+          opacity: 0;
+          transition-delay: 0.45s;
+        }
+      }
+    }
+  }
+}
+

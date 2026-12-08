@@ -1,0 +1,127 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  font-size: 16px;
+  background: var(--bg-body);
+  min-height: 100vh;
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: $font-heading;
+  font-weight: 700;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 15px;
+
+  @include respond(350) {
+    max-width: 100%;
+  }
+
+  @include respond(1050) {
+    max-width: 1020px;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.btn-vip {
+  text-wrap: nowrap;
+  @include position(relative);
+  @include flex(center, center, row, 8px);
+  padding: 11px 26px;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-gold) 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  @include respond(350){
+    @include distance(34px, 34px);
+    padding: 0;
+    border-radius: 50%;
+
+    span{
+      display: none;
+    }
+  }
+
+  @include respond(650){
+    @include distance(auto, auto);
+    padding: 11px 26px;
+    border-radius: 50px;
+
+    span{
+      display: inline;
+    }
+  }
+  @include respond(850){
+    @include distance(35px, 35px);
+    padding: 0;
+    border-radius: 50%;
+
+    span{
+      display: none;
+    }
+  }
+  @include respond(1050){
+    @include distance(auto, auto);
+    padding: 9px 18px;
+    border-radius: 50px;
+
+    span{
+      display: inline;
+    }
+  }
+
+  &::before {
+    @include createEle(45px, 100%);
+    @include position($t: 0, $l: -60px);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.55s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+
+    &::before {
+      left: 120%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
