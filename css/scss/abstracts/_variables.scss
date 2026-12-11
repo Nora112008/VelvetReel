@@ -10,6 +10,8 @@ $font-body: 'Poppins', sans-serif;
     --accent-gold: #c88a4b;
     --text-main: #2c1e16;
     --border-color: rgba(200, 138, 75, 0.25);
+    --card-shadow: 0 20px 45px rgba(139, 94, 60, 0.45);
+    --glow-shadow: 0 14px 32px rgba(244, 135, 25, 0.38);
 }
 [data-theme="pink"]{
     --bg-body: linear-gradient(135deg, #ffeaf2 0%, #f699be 100%);
@@ -19,6 +21,8 @@ $font-body: 'Poppins', sans-serif;
     --accent-gold: #d9829b;
     --text-main: #3b1224;
     --border-color: rgba(255, 77, 141, 0.25);
+    --card-shadow: 0 20px 45px rgba(224, 109, 147, 0.45);
+    --glow-shadow: 0 14px 32px rgba(247, 72, 130, 0.4);
 }
 [data-theme="velvet"]{
     --bg-body: linear-gradient(135deg, #170e24 0%, #2d1847 100%);
@@ -28,4 +32,6 @@ $font-body: 'Poppins', sans-serif;
     --accent-gold: #f5d0fe;
     --text-main: #faf5ff;
     --border-color: rgba(217, 70, 239, 0.3);
+    --card-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    --glow-shadow: 0 14px 32px rgba(168, 85, 247, 0.38);
 }

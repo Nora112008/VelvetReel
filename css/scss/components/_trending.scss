@@ -1,0 +1,286 @@
+@use "../abstracts" as *;
+
+#Trending{
+    @include position($p: relative);
+    padding: 90px 0;
+    overflow: hidden;
+
+    @include respond(350){
+        padding: 60px 0;
+    }
+    @include respond(850){
+        padding: 90px 0;
+    }
+    .section-top-bar{
+        @include flex(space-between, flex-end, row, 20px);
+        flex-wrap: wrap;
+        margin-bottom: 45px;
+
+        @include respond(350){
+        @include flex($dir: column, $ai: center);
+        text-align: center;
+        }
+    @include respond(850){
+        @include flex($dir: row, $ai: flex-end);
+        text-align: left;
+        }
+
+        .section-subtitle{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: var(--nav-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .section-title{
+            font-family: $font-heading;
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0;
+
+            @include respond(350){
+                font-size: 26px;
+            }
+
+            @include respond(650){
+                font-size: 34px;
+            }
+            @include respond(1050){
+                font-size: 38px;
+            }
+        }
+    }
+
+    .category-filters{
+        @include flex(flex-end, center, row, 10px);
+        flex-wrap: wrap;
+
+        @include respond(350){
+        @include flex($jc: center);
+        }
+
+        @include respond(350){
+        @include flex($jc: flex-end);
+        }
+
+        .filter-pill{
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--nav-bg);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+
+            &.active,
+            &:hover{
+                background: var(--accent-primary);
+                color: #fff;
+                border-color: var(--accent-primary);
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+        .garland-stage {
+        @include position($p: relative);
+        padding-top: 24px;
+
+        .garland-rope {
+        @include position($p: absolute, $t: 14px, $l: -5%, $z: 1);
+        @include distance(110%, 4px);
+        background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(224, 109, 147, 0.35);
+        }
+
+        .trending-swiper {
+        padding: 26px 10px 45px;
+        overflow: visible;
+        }
+
+        .garland-card {
+        @include position($p: relative);
+        border-radius: 22px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+        transform-origin: top center;
+        transition: box-shadow 0.35s ease;
+
+        &::before {
+            @include createEle(16px, 28px);
+            @include position($p: absolute, $t: -20px, $l: 50%, $z: 5);
+            transform: translateX(-50%);
+            border-radius: 5px;
+            background: var(--accent-primary);
+            border: 2px solid var(--bg-body);
+            box-shadow: var(--card-shadow);
+        }
+
+        &:hover {
+            box-shadow:var(--glow-shadow);
+        }
+
+      .card-poster-wrap {
+        @include position($p: relative);
+        height: 290px;
+        border-radius: 20px 20px 0 0;
+        overflow: hidden;
+
+        img {
+          @include distance(100%, 100%);
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        .card-rating-badge {
+          @include position($p: absolute, $t: 12px, $l: 12px, $z: 2);
+          padding: 4px 10px;
+          border-radius: 50px;
+          background: rgba(15, 10, 25, 0.75);
+          backdrop-filter: blur(6px);
+          color: #ffd166;
+          font-size: 12px;
+          font-weight: 800;
+        }
+
+        .card-fav-btn {
+          @include position($p: absolute, $t: 12px, $r: 12px, $z: 2);
+          @include distance(36px, 36px);
+          @include flex(center, center, row, 0);
+          border-radius: 50%;
+          border: none;
+          background: rgba(15, 10, 25, 0.75);
+          backdrop-filter: blur(6px);
+          color: #ffffff;
+          font-size: 15px;
+          cursor: pointer;
+          transition: all 0.25s ease;
+
+          &:hover,
+          &.is-fav {
+            background: var(--accent-primary);
+            color: #ffffff;
+            transform: scale(1.1);
+          }
+        }
+      }
+
+      &:hover .card-poster-wrap img {
+        transform: scale(1.07);
+      }
+
+      .card-body-info {
+        padding: 16px;
+
+        .card-cat-tag {
+          display: inline-block;
+          font-size: 11px;
+          font-weight: 700;
+          color: var(--accent-primary);
+          margin-bottom: 4px;
+        }
+
+        .card-movie-title {
+          font-family: $font-heading;
+          font-size: 18px;
+          font-weight: 800;
+          color: var(--text-main);
+          margin-bottom: 12px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .card-actions-row {
+          @include flex(space-between, center, row, 8px);
+
+          .btn-details-link {
+            flex: 1;
+            @include flex(center, center, row, 6px);
+            padding: 9px 12px;
+            border-radius: 50px;
+            background: var(--accent-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: opacity 0.25s ease;
+
+            &:hover {
+              opacity: 0.9;
+            }
+          }
+
+          .btn-card-trailer {
+            @include distance(36px, 36px);
+            @include flex(center, center, row, 0);
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.25s ease;
+
+            &:hover {
+              background: var(--accent-primary);
+              color: #ffffff;
+              border-color: var(--accent-primary);
+            }
+          }
+        }
+      }
+    }
+    .trending-swiper {
+      padding: 28px 6px 45px;
+      overflow: hidden;
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+
+        .swiper-controls-bar {
+        @include flex(center, center, row, 12px);
+        width: 100%;
+        margin-top: 30px;
+
+        .trending-pagination {
+            position: relative;
+            @include flex($g: 6px);
+            width: auto;
+            left: auto;
+            bottom: auto;
+            margin: 0 auto;
+
+            .swiper-pagination-bullet {
+                margin: 0;
+                transition: all 0.3s ease;
+            background: var(--text-main);
+            opacity: 0.4;
+
+            &-active {
+                background: var(--accent-primary);
+                opacity: 1;
+                width: 22px;
+                border-radius: 10px;
+            }
+            }
+        }
+        }
+    }
+}

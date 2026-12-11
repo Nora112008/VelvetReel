@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VelvetReel | Cartoon Details</title>
+    <link rel="icon" href="./images/icon.png">
+    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body class="details-page-body">
+
+    <nav class="details-top-nav">
+        <div class="container">
+        <a href="index.html" class="back-home-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to VelvetReel</span>
+        </a>
+
+        <div class="details-nav-actions">
+            <button type="button" class="theme-cycle-btn" title="Switch Theme">
+            <i class="fa-solid fa-palette"></i>
+            </button>
+        </div>
+        </div>
+    </nav>
+
+    <section class="movie-hero-showcase">
+        <div class="showcase-backdrop"></div>
+        <div class="container">
+        <div class="showcase-card-grid">
+            <div class="showcase-poster-box">
+            <img src="" alt="Movie Poster" class="detail-poster">
+            </div>
+
+            <div class="showcase-content-box">
+            <div class="detail-badges">
+                <span class="detail-cat-badge">Category</span>
+                <span class="detail-rate-badge"><i class="fa-solid fa-star"></i> 0.0</span>
+                <span class="detail-year-badge"><i class="fa-regular fa-calendar"></i> 2024</span>
+            </div>
+
+            <h1 class="detail-title">Loading Cartoon...</h1>
+            <p class="detail-desc">Please wait while we load the story...</p>
+
+            <div class="detail-actions-bar">
+                <button type="button" class="btn-vip detail-trailer-btn">
+                <i class="fa-solid fa-play"></i>
+                <span>Watch Trailer</span>
+                </button>
+
+                <button type="button" class="btn-outline-vip detail-fav-btn">
+                <i class="fa-regular fa-heart"></i>
+                <span>Add to Favorites</span>
+                </button>
+
+                <button type="button" class="review-book-trigger" title="Open Reviews Album">
+                <div class="book-cover-mini">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Reviews Book</span>
+                    <small class="reviews-count-pill">0</small>
+                </div>
+                </button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <div class="velvet-modal trailer-modal">
+    <div class="modal-backdrop-layer"></div>
+    <div class="modal-box trailer-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-movie-title">Movie Trailer</h3>
+        <button type="button" class="modal-close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="ratio ratio-16x9 trailer-frame-wrap">
+        <div class="yt-player-container"></div>
+        <div class="cinema-curtain curtain-left"></div>
+        <div class="cinema-curtain curtain-right"></div>
+        <div class="screen-off-flash"></div>
+      </div>
+    </div>
+  </div>
+
+    <div class="review-book-modal">
+        <div class="book-backdrop-layer"></div>
+        <div class="open-book-wrapper">
+        <button type="button" class="close-book-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="book-pages-spread">
+            <div class="book-page page-left">
+            <div class="page-header">
+                <h4><i class="fa-solid fa-feather-pointed"></i> Audience Reviews</h4>
+                <span class="book-movie-name">Cartoon Title</span>
+            </div>
+            <div class="reviews-pages-list"></div>
+            </div>
+
+            <div class="book-page page-right">
+            <div class="page-header">
+                <h4><i class="fa-solid fa-pen-nib"></i> Write Your Review</h4>
+                <span>Sign the velvet guestbook</span>
+            </div>
+
+            <form class="add-review-form" novalidate>
+                <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" class="reviewer-name-input" placeholder="e.g. Nora" required>
+                </div>
+
+                <div class="form-group">
+                <label>Your Rating</label>
+                <div class="star-rating-picker">
+                    <i class="fa-solid fa-star active" data-rate="1"></i>
+                    <i class="fa-solid fa-star active" data-rate="2"></i>
+                    <i class="fa-solid fa-star active" data-rate="3"></i>
+                    <i class="fa-solid fa-star active" data-rate="4"></i>
+                    <i class="fa-solid fa-star active" data-rate="5"></i>
+                </div>
+                </div>
+
+                <div class="form-group">
+                <label>Your Thoughts</label>
+                <textarea class="reviewer-comment-input" rows="3" placeholder="What did you love about this cartoon?" required></textarea>
+                </div>
+
+                <span class="review-form-error">Please enter your name and review!</span>
+
+                <button type="submit" class="btn-vip submit-review-btn">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Add to Book</span>
+                </button>
+            </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="./js/bootstrap.js"></script>
+    <script src="./js/functions.js"></script>
+    <script src="./js/details.js"></script>
+</body>
+</html>

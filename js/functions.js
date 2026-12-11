@@ -11,15 +11,15 @@ function updateReelBadge(){
     watchLater = JSON.parse(localStorage.getItem("velvetReelWatchLater")) || [],
     totalCount = favorites.length + watchLater.length; 
 
-    $("#ReelCount").text(totalCount);
+    $(".reel-badge").text(totalCount);
 }
 
 function updateNavAuth(){
     let currentUser = JSON.parse(localStorage.getItem("velvetReelUser"));
     if(currentUser && currentUser.name){
-        $("#NavAuthBtn span").text(`Hi, ${currentUser.name}`);
+        $(".nav-auth-btn span").text(`Hi, ${currentUser.name}`);
     }else{
-        $("#NavAuthBtn span").text("VIP login");
+        $(".nav-auth-btn span").text("VIP login");
     }
 }
 
@@ -32,24 +32,24 @@ function renderHeroMovie(movie) {
   let posterPath = `images/${movie.poster}`,
    releaseYear = movie.releaseDate ? movie.releaseDate.slice(0, 4) : "";
 
-  $("#HeroTitle").fadeOut(180, function () {
+  $(".hero-title").fadeOut(180, function () {
     $(this).text(movie.title).fadeIn(220);
   });
 
-  $("#HeroDesc").fadeOut(180, function () {
+  $(".hero-desc").fadeOut(180, function () {
     $(this).text(movie.description).fadeIn(220);
   });
 
-  $("#HeroMeta").html(`
+  $(".hero-meta").html(`
     <span class="meta-item"><i class="fa-solid fa-calendar"></i> ${releaseYear}</span>
     <span class="meta-item"><i class="fa-solid fa-star"></i> ${movie.rating}</span>
     <span class="meta-tag">${movie.category}</span>
   `);
 
-  $("#HeroPoster").attr("src", posterPath).attr("alt", movie.title);
-  $("#HeroBackDrop").css("background-image", `url("${posterPath}")`);
+  $(".ticket-main img").attr("src", posterPath).attr("alt", movie.title);
+  $(".hero-backdrop").css("background-image", `url("${posterPath}")`);
   $(".stub-code").text(`VIP-${String(movie.id).padStart(2, "0")}`);
-  $("#HeroTicketCard").removeClass("ticket-torn");
+  $(".hero-ticket-card").removeClass("ticket-torn");
 }
 
 function initHeroSection(movies) {
@@ -70,7 +70,7 @@ function initHeroSection(movies) {
     )
     .join("");
 
-  $("#HeroThumbs").html(thumbsHtml);
+  $(".hero-thumbs").html(thumbsHtml);
   startHeroAutoSlide(featuredMovies);
 }
 
@@ -90,12 +90,12 @@ function startHeroAutoSlide(featuredMovies) {
 function openTrailerModal(movie) {
   if (!movie || !movie.trailerId) return;
 
-  $("#trailerModalTitle").text(`${movie.title} - Official Trailer`);
-  $("#cinemaScreen").removeClass("curtains-open screen-shutting-down");
-  $("#trailerModal").addClass("show-modal");
+  $(".trailer-modal .modal-movie-title").text(`${movie.title} - Official Trailer`);
+  $(".trailer-modal .trailer-frame-wrap").removeClass("curtains-open screen-shutting-down");
+  $(".trailer-modal").addClass("show-modal");
 
   setTimeout(() => {
-    $("#cinemaScreen").addClass("curtains-open");
+    $(".trailer-modal .trailer-frame-wrap").addClass("curtains-open");
   }, 250);
 
  setTimeout(() => {
@@ -105,8 +105,8 @@ function openTrailerModal(movie) {
       "?autoplay=1&rel=0&enablejsapi=1&origin=" +
       window.location.origin;
 
-    $("#ytPlayerContainer").html(
-      '<iframe id="ytIframeElement" width="100%" height="100%" src="' +
+    $(".trailer-modal .yt-player-container").html(
+      '<iframe width="100%" height="100%" src="' +
         embedUrl +
         '" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
     );
@@ -114,7 +114,7 @@ function openTrailerModal(movie) {
 }
 
 function triggerCinemaShutDown() {
-  $("#cinemaScreen").addClass("screen-shutting-down");
+  $(".trailer-modal .trailer-frame-wrap").addClass("screen-shutting-down");
 
   setTimeout(() => {
     closeTrailerModal();
@@ -122,9 +122,9 @@ function triggerCinemaShutDown() {
 }
 
 function closeTrailerModal() {
-  $("#ytPlayerContainer").html("");
-  $("#cinemaScreen").removeClass("curtains-open screen-shutting-down");
-  $("#trailerModal").removeClass("show-modal");
+  $(".trailer-modal .yt-player-container").html("");
+  $(".trailer-modal .trailer-frame-wrap").removeClass("curtains-open screen-shutting-down");
+  $(".trailer-modal").removeClass("show-modal");
 }
 
 function triggerConfettiCelebration() {
@@ -197,11 +197,11 @@ function initMysteryCylinder(movies) {
     })
     .join("");
 
-  $("#cylinderSpinner").html(cardsHtml);
+  $(".cylinder-spinner").html(cardsHtml);
 
   if (typeof gsap !== "undefined") {
     if (cylinderTween) cylinderTween.kill();
-    cylinderTween = gsap.to("#cylinderSpinner", {
+    cylinderTween = gsap.to(".cylinder-spinner", {
       rotationY: "+=360",
       duration: 14,
       ease: "none",
@@ -219,7 +219,7 @@ function hitCylinderCard(aimOffset = 0) {
 
   let currentRot = 0;
   if (typeof gsap !== "undefined") {
-    currentRot = gsap.getProperty("#cylinderSpinner", "rotationY") || 0;
+    currentRot = gsap.getProperty(".cylinder-spinner", "rotationY") || 0;
   }
 
   let normalizedAngle = (((-currentRot + aimOffset) % 360) + 360) % 360,
@@ -245,4 +245,178 @@ function hitCylinderCard(aimOffset = 0) {
       cylinderTween.resume();
     }
   }, 4500);
+}
+
+
+
+function updateBookingsUI() {
+  let totalTickets = bookedTickets.reduce((sum, item) => sum + item.seats, 0);
+  $(".bookings-badge").text(totalTickets);
+
+  if (bookedTickets.length === 0) {
+    $(".booked-tickets-list").html(`
+      <div class="empty-bookings">
+        <i class="fa-solid fa-ticket"></i>
+        <p>No cinema tickets booked yet. Tear a hero ticket to book!</p>
+      </div>
+    `);
+    return;
+  }
+
+  let listHtml = bookedTickets
+    .map(
+      (ticket) => `
+      <div class="booked-ticket-card">
+        <img src="images/${ticket.poster}" alt="${ticket.title}">
+        <div class="ticket-details">
+          <h5>${ticket.title}</h5>
+          <span><i class="fa-regular fa-calendar"></i> ${ticket.date} • ${ticket.time}</span>
+          <span><i class="fa-solid fa-couch"></i> ${ticket.seats} Ticket(s) • VIP Hall</span>
+        </div>
+        <button type="button" class="cancel-booking-btn" data-booking-id="${ticket.bookingId}" title="Cancel Booking">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    `
+    )
+    .join("");
+
+  $(".booked-tickets-list").html(listHtml);
+}
+
+function openBookingModal(movie) {
+  if (!movie) return;
+
+  $(".booking-modal .booking-poster").attr("src", `images/${movie.poster}`);
+  $(".booking-modal .booking-category").text(movie.category);
+  $(".booking-modal .booking-title").text(movie.title);
+
+  let today = new Date().toISOString().split("T")[0];
+  $(".booking-date-input").val(today).attr("min", today);
+  $(".booking-error-msg").removeClass("show-error");
+  $(".seats-count").text("1");
+
+  $(".booking-modal").addClass("show-modal");
+}
+
+function closeBookingModal() {
+  $(".booking-modal").removeClass("show-modal");
+  $(".booking-error-msg").removeClass("show-error");
+  $(".ticket-card").removeClass("ticket-torn");
+}
+
+
+
+function renderTrendingGarland(moviesList) {
+  if (!moviesList) return;
+
+  let slidesHtml = moviesList
+    .map((movie) => {
+      return `
+        <div class="swiper-slide">
+          <div class="garland-card">
+            <div class="card-poster-wrap">
+              <img src="images/${movie.poster}" alt="${movie.title}">
+              <span class="card-rating-badge">
+                <i class="fa-solid fa-star"></i> ${movie.rating}
+              </span>
+              <button type="button" class="card-fav-btn" data-movie-id="${movie.id}" title="Add to Favorites">
+                <i class="fa-solid fa-heart"></i>
+              </button>
+            </div>
+
+            <div class="card-body-info">
+              <span class="card-cat-tag">${movie.category}</span>
+              <h4 class="card-movie-title">${movie.title}</h4>
+
+              <div class="card-actions-row">
+                <a href="movie-details.html?id=${movie.id}" class="btn-details-link">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Details</span>
+                </a>
+                <button type="button" class="btn-card-trailer" data-movie-id="${movie.id}" title="Watch Trailer">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  $(".trending-wrapper").html(slidesHtml);
+
+  if (typeof Swiper !== "undefined") {
+    if (trendingSwiperInstance) {
+      trendingSwiperInstance.destroy(true, true);
+    }
+
+    let canLoop = moviesList.length > 5;
+
+    trendingSwiperInstance = new Swiper(".trending-swiper", {
+      slidesPerView: 1.3,
+      slidesPerGroup: canLoop ? 2 : 1,
+      spaceBetween: 20,
+      loop: canLoop,
+      grabCursor: true,
+      pagination: {
+        el: ".trending-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+        450: { slidesPerView: 2, slidesPerGroup: canLoop ? 2 : 1, spaceBetween: 20 },
+        650: { slidesPerView: 3, slidesPerGroup: canLoop ? 3 : 1, spaceBetween: 24 },
+        850: { slidesPerView: 4, slidesPerGroup: canLoop ? 4 : 1, spaceBetween: 24 },
+        1050: { slidesPerView: 5, slidesPerGroup: canLoop ? 5 : 1, spaceBetween: 26 },
+      },
+      on: {
+        touchMove: function (swiper) {
+          let velocity = swiper.touches.diff * 0.06,
+          clampedAngle = Math.max(-12, Math.min(12, velocity));
+          $(".garland-card").css("transform", `rotate(${clampedAngle}deg)`);
+        },
+        touchEnd: function () {
+          if (typeof gsap !== "undefined") {
+            gsap.to(".garland-card", {
+              rotation: 0,
+              duration: 1.1,
+              ease: "elastic.out(1, 0.35)",
+            });
+          } else {
+            $(".garland-card").css("transform", "rotate(0deg)");
+          }
+        },
+        slideChangeTransitionStart: function (swiper) {
+          let prevBullet = swiper.pagination?.bullets
+            ? Array.from(swiper.pagination.bullets).findIndex((b) =>
+                b.classList.contains("swiper-pagination-bullet-active")
+              )
+            : 0;
+
+          let lastIdx = swiper.lastBulletIndex ?? 0,
+          isForward = prevBullet >= lastIdx,
+          dirAngle = isForward ? -8 : 8;
+          swiper.lastBulletIndex = prevBullet;
+
+
+          if (typeof gsap !== "undefined") {
+            gsap.to(".garland-card", {
+              rotation: dirAngle,
+              duration: 0.25,
+              yoyo: true,
+              repeat: 1,
+              onComplete: () => {
+                gsap.to(".garland-card", {
+                  rotation: 0,
+                  duration: 0.9,
+                  ease: "elastic.out(1, 0.35)",
+                });
+              },
+            });
+          }
+        },
+      },
+    });
+  }
 }

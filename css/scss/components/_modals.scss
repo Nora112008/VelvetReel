@@ -89,7 +89,7 @@
   }
 
   .trailer-frame-wrap {
-    #ytPlayerContainer,
+    .yt-player-container,
     iframe {
       @include distance(100%, 100%);
       display: block;
@@ -151,3 +151,351 @@
   }
 }
 
+.booking-modal {
+  .booking-box {
+    max-width: 460px;
+    padding: 24px;
+    border-radius: 26px;
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+
+    @include respond(350) {
+      padding: 18px;
+      border-radius: 20px;
+    }
+
+    @include respond(650) {
+      padding: 24px;
+      border-radius: 26px;
+    }
+  }
+
+  .booking-movie-preview {
+    @include flex(flex-start, center, row, 14px);
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    margin: 16px 0;
+
+    .booking-poster {
+      @include distance(68px, 92px);
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .booking-movie-meta {
+      .booking-category {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--accent-primary);
+        margin-bottom: 4px;
+      }
+
+      .booking-title {
+        font-family: $font-heading;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 4px;
+      }
+
+      .booking-hall {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 0;
+
+        i {
+          color: var(--accent-gold);
+          margin-right: 4px;
+        }
+      }
+    }
+  }
+
+  .booking-form {
+    @include flex(flex-start, stretch, column, 16px);
+
+    .form-group {
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .booking-date-input {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        background: var(--nav-bg);
+        color: var(--text-main);
+        font-size: 14px;
+        outline: none;
+
+        &:focus {
+          border-color: var(--accent-primary);
+        }
+      }
+      .booking-error-msg {
+        display: none;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(224, 109, 147, 0.18);
+        border: 1px solid var(--accent-primary);
+        color: var(--text-main);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        line-height: 1.4;
+        animation: shakeError 0.35s ease;
+
+        i {
+          color: var(--accent-primary);
+          font-size: 14px;
+          flex-shrink: 0;
+        }
+
+        &.show-error {
+          display: flex;
+        }
+      }
+    }
+
+    .showtime-pills {
+      @include flex(flex-start, center, row, 8px);
+      flex-wrap: wrap;
+
+      .time-pill {
+        padding: 8px 14px;
+        border-radius: 50px;
+        border: 1px solid var(--border-color);
+        background: var(--nav-bg);
+        color: var(--text-main);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        &.active,
+        &:hover {
+          background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+          color: #ffffff;
+          border-color: transparent;
+        }
+      }
+    }
+
+    .seats-counter {
+      @include flex(flex-start, center, row, 14px);
+
+      button {
+        @include distance(34px, 34px);
+        @include flex(center, center, row, 0);
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        background: var(--nav-bg);
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: var(--accent-primary);
+          color: var(--accent-primary);
+        }
+      }
+
+      .seats-count {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-main);
+        min-width: 24px;
+        text-align: center;
+      }
+    }
+
+    .confirm-booking-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px;
+      margin-top: 6px;
+
+      @include respond(350) {
+        @include distance(100%, auto);
+        border-radius: 50px;
+
+        span {
+          display: inline;
+        }
+      }
+    }
+  }
+}
+.bookings-drawer {
+  @include position($p: fixed, $t: 0, $l: 0, $z: 9995);
+  @include distance(100%, 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &.open-drawer {
+    pointer-events: auto;
+    opacity: 1;
+
+    .drawer-panel {
+      transform: translateX(0);
+    }
+  }
+
+  .drawer-backdrop {
+    @include position($p: absolute, $t: 0, $l: 0);
+    @include distance(100%, 100%);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  .drawer-panel {
+    @include position($p: absolute, $t: 0, $r: 0);
+    @include distance(360px, 100%);
+    @include flex(flex-start, stretch, column, 0);
+    background: var(--bg-body);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.25);
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+
+    @include respond(350) {
+      width: 100%;
+    }
+
+    @include respond(450) {
+      width: 360px;
+    }
+
+    .drawer-header {
+      @include flex(space-between, center, row, 12px);
+      padding: 20px;
+      border-bottom: 1px solid var(--border-color);
+
+      h4 {
+        font-family: $font-heading;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin: 0;
+
+        i {
+          color: var(--accent-primary);
+          margin-right: 6px;
+        }
+      }
+
+      .drawer-close-btn {
+        @include distance(34px, 34px);
+        @include flex(center, center, row, 0);
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        background: var(--nav-bg);
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: var(--accent-primary);
+          color: #ffffff;
+        }
+      }
+    }
+
+    .booked-tickets-list {
+      @include flex(flex-start, stretch, column, 14px);
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+
+      .empty-bookings {
+        text-align: center;
+        color: var(--text-muted);
+        margin: auto;
+
+        i {
+          font-size: 36px;
+          color: var(--accent-primary);
+          margin-bottom: 10px;
+          display: inline-block;
+        }
+
+        p {
+          font-size: 14px;
+          margin: 0;
+        }
+      }
+
+      .booked-ticket-card {
+        @include position($p: relative);
+        @include flex(flex-start, center, row, 12px);
+        padding: 12px;
+        border-radius: 16px;
+        background: var(--nav-bg);
+        border: 1px dashed var(--accent-primary);
+
+        img {
+          @include distance(56px, 78px);
+          object-fit: cover;
+          border-radius: 10px;
+          flex-shrink: 0;
+        }
+
+        .ticket-details {
+          flex: 1;
+
+          h5 {
+            font-family: $font-heading;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+          }
+
+          span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+
+            i {
+              color: var(--accent-gold);
+              margin-right: 4px;
+            }
+          }
+        }
+
+        .cancel-booking-btn {
+          @include distance(30px, 30px);
+          @include flex(center, center, row, 0);
+          border-radius: 50%;
+          border: none;
+          background: rgba(220, 53, 69, 0.12);
+          color: #dc3545;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background: #dc3545;
+            color: #ffffff;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,518 @@
+@use "../abstracts" as *;
+
+
+.details-page-body {
+  min-height: 100vh;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+}
+
+.details-top-nav {
+  @include position($p: sticky, $t: 0, $z: 50);
+  padding: 16px 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+
+  .container {
+    @include flex(space-between, center, row, 12px);
+  }
+
+  .back-home-btn {
+    @include flex(center, center, row, 8px);
+    padding: 9px 18px;
+    border-radius: 50px;
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+  }
+
+  .theme-cycle-btn {
+    @include distance(38px, 38px);
+    @include flex(center, center, row, 0);
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-body);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+  }
+}
+
+.movie-hero-showcase {
+  @include position($p: relative);
+  padding: 60px 0 80px;
+  overflow: hidden;
+
+  .showcase-backdrop {
+    @include position($p: absolute, $t: 0, $l: 0, $z: 0);
+    @include distance(100%, 100%);
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) brightness(0.45);
+    transform: scale(1.12);
+    opacity: 0.55;
+  }
+
+  .container {
+    @include position($p: relative, $z: 2);
+  }
+  .showcase-card-grid {
+    @include flex(flex-start, center, row, 40px);
+    padding: 36px;
+    border-radius: 32px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+
+    @include respond(350) {
+      flex-direction: column;
+      padding: 20px;
+      gap: 24px;
+      text-align: center;
+    }
+
+    @include respond(850) {
+      flex-direction: row;
+      padding: 36px;
+      gap: 40px;
+      text-align: left;
+    }
+
+    .showcase-poster-box {
+      flex-shrink: 0;
+
+      .detail-poster {
+        @include distance(270px, 390px);
+        object-fit: cover;
+        border-radius: 22px;
+        border: 2px solid var(--border-color);
+        box-shadow: var(--glow-shadow);
+
+        @include respond(350) {
+          @include distance(210px, 300px);
+        }
+
+        @include respond(650) {
+          @include distance(270px, 390px);
+        }
+      }
+    }
+
+    .showcase-content-box {
+      flex: 1;
+
+      .detail-badges {
+        @include flex(flex-start, center, row, 10px);
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+
+        @include respond(350) {
+          justify-content: center;
+        }
+
+        @include respond(850) {
+          justify-content: flex-start;
+        }
+
+        span {
+          padding: 6px 14px;
+          border-radius: 50px;
+          background: var(--bg-body);
+          border: 1px solid var(--border-color);
+          font-size: 12px;
+          font-weight: 700;
+          color: var(--text-main);
+
+          i {
+            color: var(--accent-primary);
+            margin-right: 4px;
+          }
+        }
+
+        .detail-cat-badge {
+          background: var(--accent-primary);
+          color: #ffffff;
+          border-color: var(--accent-primary);
+        }
+      }
+
+      .detail-title {
+        font-family: $font-heading;
+        font-size: 42px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 14px;
+
+        @include respond(350) {
+          font-size: 26px;
+        }
+
+        @include respond(650) {
+          font-size: 36px;
+        }
+
+        @include respond(1050) {
+          font-size: 42px;
+        }
+      }
+
+      .detail-desc {
+        font-size: 16px;
+        line-height: 1.75;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+      }
+
+      .detail-actions-bar {
+        @include flex(flex-start, center, row, 14px);
+        flex-wrap: wrap;
+
+        @include respond(350) {
+          justify-content: center;
+        }
+
+        @include respond(850) {
+          justify-content: flex-start;
+        }
+
+        .detail-trailer-btn {
+          @include respond(350) {
+            @include distance(auto, auto);
+            padding: 11px 22px;
+            border-radius: 50px;
+
+            span {
+              display: inline;
+            }
+          }
+        }
+
+        .btn-outline-vip {
+          @include flex(center, center, row, 8px);
+          padding: 11px 22px;
+          border-radius: 50px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-body);
+          color: var(--text-main);
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.25s ease;
+
+          &:hover,
+          &.is-fav {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+          }
+        }
+
+        .review-book-trigger {
+          padding: 0;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: translateY(-4px) rotate(-3deg);
+          }
+
+          .book-cover-mini {
+            @include flex(center, center, row, 8px);
+            padding: 11px 20px;
+            border-radius: 6px 16px 16px 6px;
+            border-left: 6px solid var(--text-main);
+            background: var(--accent-primary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: var(--glow-shadow);
+
+            .reviews-count-pill {
+              padding: 2px 8px;
+              border-radius: 50px;
+              background: rgba(0, 0, 0, 0.25);
+              font-size: 11px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.review-book-modal {
+  @include position($p: fixed, $t: 0, $l: 0, $z: 9998);
+  @include distance(100%, 100%);
+  @include flex(center, center);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+
+  &.book-opened {
+    opacity: 1;
+    pointer-events: auto;
+
+    .open-book-wrapper {
+      transform: scale(1) rotateX(0deg);
+    }
+  }
+
+  .book-backdrop-layer {
+    @include position($p: absolute, $t: 0, $l: 0);
+    @include distance(100%, 100%);
+    background: rgba(10, 6, 18, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  .open-book-wrapper {
+    @include position($p: relative, $z: 2);
+    width: 94%;
+    max-width: 880px;
+    max-height: 88vh;
+    padding: 14px;
+    border-radius: 26px;
+    background: var(--accent-primary);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    transform: scale(0.45) rotateX(25deg);
+    transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    overflow-y: auto;
+
+    .close-book-btn {
+      @include position($p: absolute, $t: 22px, $r: 22px, $z: 10);
+      @include distance(36px, 36px);
+      @include flex(center, center, row, 0);
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: var(--accent-primary);
+        color: #ffffff;
+      }
+    }
+
+    .book-pages-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-body);
+      border-radius: 18px;
+      overflow: hidden;
+
+      @include respond(350) {
+        grid-template-columns: 1fr;
+      }
+
+      @include respond(850) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .book-page {
+        padding: 28px;
+
+        @include respond(350) {
+          padding: 20px;
+        }
+
+        @include respond(850) {
+          padding: 28px;
+        }
+
+        .page-header {
+          margin-bottom: 18px;
+          padding-bottom: 12px;
+          border-bottom: 1px dashed var(--border-color);
+
+          h4 {
+            font-family: $font-heading;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+
+            i {
+              color: var(--accent-primary);
+              margin-right: 6px;
+            }
+          }
+
+          span {
+            font-size: 12px;
+            color: var(--text-muted);
+          }
+        }
+      }
+
+      .page-left {
+        border-right: 2px solid var(--border-color);
+        box-shadow: inset -12px 0 24px rgba(0, 0, 0, 0.06);
+
+        @include respond(350) {
+          border-right: none;
+          border-bottom: 2px dashed var(--border-color);
+        }
+
+        @include respond(850) {
+          border-right: 2px solid var(--border-color);
+          border-bottom: none;
+        }
+
+        .reviews-pages-list {
+          @include flex(flex-start, stretch, column, 12px);
+          max-height: 340px;
+          overflow-y: auto;
+          padding-right: 6px;
+
+          .empty-book-msg {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 35px 10px;
+            font-size: 13px;
+          }
+
+          .review-note-card {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--nav-bg);
+            border: 1px solid var(--border-color);
+
+            .note-top {
+              @include flex(space-between, center, row, 8px);
+              margin-bottom: 6px;
+
+              strong {
+                font-size: 14px;
+                color: var(--text-main);
+              }
+
+              .note-stars {
+                color: #ffd166;
+                font-size: 11px;
+              }
+            }
+
+            p {
+              font-size: 13px;
+              color: var(--text-muted);
+              margin: 0 0 4px;
+              line-height: 1.5;
+            }
+
+            small {
+              font-size: 10px;
+              color: var(--text-muted);
+              opacity: 0.7;
+            }
+          }
+        }
+      }
+
+      .page-right {
+        box-shadow: inset 12px 0 24px rgba(0, 0, 0, 0.06);
+
+        .add-review-form {
+          @include flex(flex-start, stretch, column, 14px);
+
+          .form-group {
+            label {
+              display: block;
+              font-size: 12px;
+              font-weight: 700;
+              color: var(--text-main);
+              margin-bottom: 6px;
+            }
+
+            input,
+            textarea {
+              width: 100%;
+              padding: 10px 14px;
+              border-radius: 12px;
+              border: 1px solid var(--border-color);
+              background: var(--nav-bg);
+              color: var(--text-main);
+              font-size: 13px;
+              outline: none;
+
+              &:focus {
+                border-color: var(--accent-primary);
+              }
+            }
+            textarea{
+                resize: none
+            }
+          }
+
+          .star-rating-picker {
+            @include flex(flex-start, center, row, 6px);
+
+            i {
+              font-size: 18px;
+              color: var(--text-muted);
+              opacity: 0.35;
+              cursor: pointer;
+              transition: transform 0.2s ease, opacity 0.2s ease;
+
+              &.active {
+                color: #ffd166;
+                opacity: 1;
+              }
+
+              &:hover {
+                transform: scale(1.2);
+              }
+            }
+          }
+
+          .review-form-error {
+            display: none;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-primary);
+
+            &.show-err {
+              display: block;
+            }
+          }
+
+          .submit-review-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 11px;
+            background: var(--accent-primary);
+            color: #ffffff;
+
+            @include respond(350) {
+              @include distance(100%, auto);
+              border-radius: 50px;
+
+              span {
+                display: inline;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

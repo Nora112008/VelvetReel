@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VelvetReel</title>
+    <link rel="icon" href="./images/icon.png">
+    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="https://googleapis.com">
     <link rel="stylesheet" href="./css/all.min.css">
     <link rel="stylesheet" href="./css/bootstrap.css">
@@ -20,27 +22,32 @@
 
       <div class="nav-controls order-md-3">
         <div class="theme-dots">
-          <button type="button" class="theme-dot vanilla" data-theme-btn="vanilla" title="Vanilla Light"></button>
-          <button type="button" class="theme-dot pink" data-theme-btn="pink" title="Blush Pink"></button>
-          <button type="button" class="theme-dot velvet" data-theme-btn="velvet" title="Plum Velvet Dark"></button>
+          <button type="button" class="theme-dot vanilla" data-theme-btn="vanilla"></button>
+          <button type="button" class="theme-dot pink" data-theme-btn="pink"></button>
+          <button type="button" class="theme-dot velvet" data-theme-btn="velvet"></button>
         </div>
 
-        <button type="button" class="reel-trigger" id="openReelBtn" title="My Film Reel">
-          <i class="fa-solid fa-clapperboard"></i>
-          <span class="reel-badge" id="reelCount">0</span>
+        <button type="button" class="reel-trigger nav-bookings-btn">
+          <i class="fa-solid fa-ticket"></i>
+          <span class="bookings-badge">0</span>
         </button>
 
-        <button type="button" class="btn-vip" id="navAuthBtn">
+        <button type="button" class="reel-trigger">
+          <i class="fa-solid fa-clapperboard"></i>
+          <span class="reel-badge">0</span>
+        </button>
+
+        <button type="button" class="btn-vip nav-auth-btn">
           <i class="fa-solid fa-crown"></i>
           <span>VIP Login</span>
         </button>
 
-        <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
 
-      <div class="collapse navbar-collapse order-md-2" id="navbarSupportedContent">
+      <div class="collapse navbar-collapse order-md-2">
         <ul class="navbar-nav mx-auto nav-menu">
           <li class="nav-item"><a class="nav-link active" href="#Hero">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#Slingshot">Slingshot Game</a></li>
@@ -53,43 +60,43 @@
   </nav>
 
     <header id="Hero" class="hero">
-        <div class="hero-backdrop" id="HeroBackDrop"></div>
+        <div class="hero-backdrop"></div>
         <div class="hero-overlay"></div>
         <div class="container hero-wrapper">
             <div class="hero-info">
                 <span class="vip-badge">
                     <i class="fa-solid fa-sparkles"></i>VIP PREMIERE
                 </span>
-                <h1 class="hero-title" id="HeroTitle">Tangled</h1>
-                <p class="hero-desc" id="HeroDesc">
+                <h1 class="hero-title">Tangled</h1>
+                <p class="hero-desc">
                     The magically long-haired Rapunzel has spent her entire life in a tower, but now that a runway thief has stumbled upon her, she is about to discover the world for the first time.
                 </p>
-                <div class="hero-meta" id="HeroMeta">
+                <div class="hero-meta">
                     <span class="meta-item"><i class="fa-solid fa-calendar"></i> 2010</span>
                     <span class="meta-item"><i class="fa-solid fa-star"></i> 8.7</span>
                     <span class="meta-tag">Fantasy</span>
                 </div>
                 <div class="hero-actions">
-                    <button type="button" class="btn-vip" id="HeroTrailerBtn">
+                    <button type="button" class="btn-vip hero-trailer-btn">
                         <i class="fa-solid fa-play"></i>
                         <span>Watch Trailer</span>
                     </button>
-                    <button type="button" class="btn-ticket-tear" id="TearTicketBtn">
+                    <button type="button" class="btn-ticket-tear">
                         <i class="fa-solid fa-scissors"></i>
                         <span>Tear VIP Ticket</span>
                     </button>
                 </div>
                 <div class="hero-reel-marquee">
-                    <div class="hero-thumbs" id="HeroThumbs">
+                    <div class="hero-thumbs">
                         
                     </div>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="hero-ticket-card" id="HeroTicketCard">
+                <div class="hero-ticket-card">
                     <div class="ticket-main">
-                        <img src="./images/tangled_poster.webp" alt="Tangled Poster" id="HeroPoster">
-                        <span class="ticket-scissors" id="TicketScissors">
+                        <img src="./images/tangled_poster.webp" alt="Tangled Poster">
+                        <span class="ticket-scissors">
                             <i class="fa-solid fa-scissors"></i>
                         </span>
                     </div>
@@ -103,25 +110,6 @@
         </div>
     </header>
 
-    <div class="velvet-modal" id="trailerModal">
-    <div class="modal-backdrop-layer" id="CloseTrailerOverlay"></div>
-    <div class="modal-box trailer-box">
-      <div class="modal-header-bar">
-        <h3 class="modal-movie-title" id="trailerModalTitle">Movie Trailer</h3>
-        <button type="button" class="modal-close-btn" id="CloseTrailerBtn">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="ratio ratio-16x9 trailer-frame-wrap" id="cinemaScreen">
-        <div id="ytPlayerContainer"></div>
-        <div class="cinema-curtain curtain-left"></div>
-        <div class="cinema-curtain curtain-right"></div>
-        <div class="screen-off-flash"></div>
-      </div>
-    </div>
-  </div>
-
   <section class="slingshot-section" id="Slingshot">
     <div class="container">
       <div class="section-header">
@@ -133,22 +121,22 @@
           Pull back the glowing film orb, aim at the golden reel, and release to unlock your surprise cartoon!
         </p>
       </div>
-      <div class="slingshot-arena" id="SlingshotArena">
-        <div class="cylinder-stage" id="cylinderStage">
-          <div class="cylinder-spinner" id="cylinderSpinner"></div>
+      <div class="slingshot-arena">
+        <div class="cylinder-stage">
+          <div class="cylinder-spinner"></div>
         </div>
-        <div class="slingshot-launcher" id="SlingshotLauncher">
+        <div class="slingshot-launcher">
           <svg class="slingshot-svg" viewBox="0 0 240 200">
-            <line class="aim-guide" id="AimGuide" x1="120" y1="60" x2="120" y2="-180" />
+            <line class="aim-guide" x1="120" y1="60" x2="120" y2="-180" />
             <path class="slingshot-fork" d="M120 190 L120 115 M120 115 L60 40 M120 115 L180 40" />
-            <line class="rubber-band" id="BandLeft" x1="60" y1="40" x2="120" y2="60" />
-            <line class="rubber-band" id="BandRight" x1="180" y1="40" x2="120" y2="60" />
+            <line class="rubber-band" x1="60" y1="40" x2="120" y2="60" />
+            <line class="rubber-band" x1="180" y1="40" x2="120" y2="60" />
           </svg>
-          <button type="button" class="slingshot-orb" id="SlingshotOrb">
+          <button type="button" class="slingshot-orb">
             <i class="fa-solid fa-clapperboard"></i>
           </button>
         </div>
-        <button type="button" class="btn-vip quick-launch-btn" id="QuickLaunchBtn">
+        <button type="button" class="btn-vip quick-launch-btn">
           <i class="fa-sloid fa-bolt"></i>
           <span>Instant Launch</span>
         </button>
@@ -156,10 +144,127 @@
     </div>
   </section>
 
+  <section id="Trending">
+    <div class="container">
+      <div class="section-top-bar">
+        <div class="section-header-info">
+          <span class="section-subtitle">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </span>
+          <h2 class="section-title">Hanging Cinema Garland</h2>
+        </div>
+        <div class="category-filters">
+          <button type="button" class="filter-pill active" data-category="All">All</button>
+          <button type="button" class="filter-pill" data-category="Fantasy">Fantasy</button>
+          <button type="button" class="filter-pill" data-category="Adventure">Adventure</button>
+          <button type="button" class="filter-pill" data-category="Comedy">Comedy</button>
+          <button type="button" class="filter-pill" data-category="Romance">Romance</button>
+        </div>
+      </div>
+      <div class="garland-stage">
+        <div class="garland-rope"></div>
+        <div class="swiper trending-swiper">
+          <div class="swiper-wrapper trending-wrapper"></div>
+          <div class="swiper-controls-bar">
+            <div class="swiper-pagination trending-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="velvet-modal trailer-modal">
+    <div class="modal-backdrop-layer"></div>
+    <div class="modal-box trailer-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-movie-title">Movie Trailer</h3>
+        <button type="button" class="modal-close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="ratio ratio-16x9 trailer-frame-wrap">
+        <div class="yt-player-container"></div>
+        <div class="cinema-curtain curtain-left"></div>
+        <div class="cinema-curtain curtain-right"></div>
+        <div class="screen-off-flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="velvet-modal booking-modal">
+    <div class="modal-backdrop-layer"></div>
+    <div class="modal-box booking-box">
+      <div class="modal-header-bar">
+        <h3 class="modal-movie-title">Book Cinema Ticket</h3>
+        <button type="button" class="modal-close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="booking-movie-preview">
+        <img src="" alt="Movie Poster" class="booking-poster">
+        <div class="booking-movie-meta">
+          <span class="booking-category">Fantasy</span>
+          <h4 class="booking-title">Movie Title</h4>
+          <p class="booking-hall"><i class="fa-solid fa-couch"></i> Velvet VIP Hall 1</p>
+        </div>
+      </div>
+
+      <form class="booking-form" novalidate>
+        <div class="form-group">
+          <label>Select Date</label>
+          <input type="date" class="booking-date-input" required>
+          <span class="booking-error-msg">
+            <i class="fa-solid fa-circle-exclamation"></i>Please select today or future date!
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Showtime</label>
+          <div class="showtime-pills">
+            <button type="button" class="time-pill active" data-time="04:00 PM">04:00 PM</button>
+            <button type="button" class="time-pill" data-time="07:30 PM">07:30 PM</button>
+            <button type="button" class="time-pill" data-time="10:15 PM">10:15 PM</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Number of Tickets</label>
+          <div class="seats-counter">
+            <button type="button" class="seat-minus-btn"><i class="fa-solid fa-minus"></i></button>
+            <span class="seats-count">1</span>
+            <button type="button" class="seat-plus-btn"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-vip confirm-booking-btn">
+          <i class="fa-solid fa-check-circle"></i>
+          <span>Confirm Booking</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="bookings-drawer">
+    <div class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h4><i class="fa-solid fa-ticket"></i> My Cinema Tickets</h4>
+        <button type="button" class="drawer-close-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="booked-tickets-list"></div>
+    </div>
+  </div>
+
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="./js/bootstrap.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="./js/bootstrap.js"></script>
     <script src="./js/functions.js"></script>
     <script src="./js/index.js"></script>
 </body>
